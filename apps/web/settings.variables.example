@@ -1,0 +1,15 @@
+# Server-side FastAPI base URL. Do not add a trailing slash.
+PLOTIZE_API_URL=http://127.0.0.1:8000
+# Optional public origin for metadata. Leave unset for localhost development.
+# PLOTIZE_PUBLIC_URL=http://localhost:3000
+# Enable indexing only on the intended public HTTPS site after owner review.
+PLOTIZE_INDEX_PUBLIC=false
+
+# local preserves offline workflows. hosted requires all settings below.
+PLOTIZE_RUNTIME_MODE=local
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+PLOTIZE_APP_ORIGINS=http://localhost:3000
+PLOTIZE_AUTH_CALLBACK_ORIGINS=http://localhost:3000
+PLOTIZE_PROXY_MAX_REQUEST_BYTES=23068672
+PLOTIZE_PROXY_TIMEOUT_SECONDS=300

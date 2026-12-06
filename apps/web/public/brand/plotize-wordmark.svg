@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="36" viewBox="0 0 156 36" role="img" aria-label="Plotize">
+  <rect x="2" y="2" width="32" height="32" rx="7" fill="#8de0c8"/>
+  <path d="M10 26V21M18 26V18M26 26V13" fill="none" stroke="#15352c" stroke-width="3" stroke-linecap="round"/>
+  <path d="m9 16 8-6 7 2 3-4" fill="none" stroke="#15352c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="45" y="26" fill="#162126" font-family="Arial, sans-serif" font-size="25" font-weight="700">Plotize</text>
+</svg>

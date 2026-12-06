@@ -1,0 +1,161 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    environment:
+      PLOTIZE_RUNTIME_MODE: ${PLOTIZE_RUNTIME_MODE-${DATAREEL_RUNTIME_MODE:-local}}
+      PLOTIZE_AUTH_ISSUER: ${PLOTIZE_AUTH_ISSUER:-}
+      PLOTIZE_AUTH_AUDIENCE: ${PLOTIZE_AUTH_AUDIENCE:-authenticated}
+      PLOTIZE_AUTH_JWKS_URL: ${PLOTIZE_AUTH_JWKS_URL:-}
+      PLOTIZE_AUTH_JWKS_CACHE_SECONDS: ${PLOTIZE_AUTH_JWKS_CACHE_SECONDS:-300}
+      PLOTIZE_DATABASE_URL: ${PLOTIZE_DATABASE_URL:-}
+      PLOTIZE_DATABASE_POOL_SIZE: ${PLOTIZE_DATABASE_POOL_SIZE:-5}
+      PLOTIZE_HOSTED_RENDER_ENABLED: ${PLOTIZE_HOSTED_RENDER_ENABLED:-false}
+      PLOTIZE_AI_PROVIDER_TIMEOUT_SECONDS: ${PLOTIZE_AI_PROVIDER_TIMEOUT_SECONDS:-180}
+      PLOTIZE_BILLING_ENABLED: ${PLOTIZE_BILLING_ENABLED:-false}
+      PLOTIZE_BILLING_MODE: ${PLOTIZE_BILLING_MODE:-test}
+      PLOTIZE_BILLING_RETURN_ORIGIN: ${PLOTIZE_BILLING_RETURN_ORIGIN:-}
+      PLOTIZE_STRIPE_SECRET_KEY: ${PLOTIZE_STRIPE_SECRET_KEY:-}
+      PLOTIZE_STRIPE_WEBHOOK_SECRET: ${PLOTIZE_STRIPE_WEBHOOK_SECRET:-}
+      PLOTIZE_STRIPE_PRO_PRICE_ID: ${PLOTIZE_STRIPE_PRO_PRICE_ID:-}
+      PLOTIZE_STRIPE_PORTAL_CONFIG_ID: ${PLOTIZE_STRIPE_PORTAL_CONFIG_ID:-}
+      PLOTIZE_STRIPE_PRO_MONTHLY_CENTS: ${PLOTIZE_STRIPE_PRO_MONTHLY_CENTS:-1900}
+      PLOTIZE_RENDERER_VERSION: ${PLOTIZE_RENDERER_VERSION:-plotize-render-v2}
+      PLOTIZE_STORAGE_URL: ${PLOTIZE_STORAGE_URL:-}
+      PLOTIZE_STORAGE_SERVICE_KEY: ${PLOTIZE_STORAGE_SERVICE_KEY:-}
+      PLOTIZE_API_ENVIRONMENT: ${PLOTIZE_API_ENVIRONMENT-${DATAREEL_API_ENVIRONMENT:-production}}
+      PLOTIZE_API_DOCS_ENABLED: ${PLOTIZE_API_DOCS_ENABLED-${DATAREEL_API_DOCS_ENABLED:-false}}
+      PLOTIZE_API_STORAGE_ROOT: /data
+      PLOTIZE_API_EXPORT_EXECUTION: external
+      PLOTIZE_API_LOG_LEVEL: ${PLOTIZE_API_LOG_LEVEL-${DATAREEL_API_LOG_LEVEL:-INFO}}
+      PLOTIZE_API_MAX_UPLOAD_BYTES: ${PLOTIZE_API_MAX_UPLOAD_BYTES-${DATAREEL_API_MAX_UPLOAD_BYTES:-5242880}}
+      PLOTIZE_API_MAX_TOTAL_UPLOAD_BYTES: ${PLOTIZE_API_MAX_TOTAL_UPLOAD_BYTES-${DATAREEL_API_MAX_TOTAL_UPLOAD_BYTES:-20971520}}
+      PLOTIZE_API_MAX_UPLOAD_FILES: ${PLOTIZE_API_MAX_UPLOAD_FILES-${DATAREEL_API_MAX_UPLOAD_FILES:-10}}
+      PLOTIZE_TEXT_API_KEY: ${PLOTIZE_TEXT_API_KEY-${DATAREEL_TEXT_API_KEY:-}}
+      PLOTIZE_TEXT_ENDPOINT: ${PLOTIZE_TEXT_ENDPOINT-${DATAREEL_TEXT_ENDPOINT:-https://api.openai.com/v1/chat/completions}}
+      PLOTIZE_TEXT_MODEL: ${PLOTIZE_TEXT_MODEL-${DATAREEL_TEXT_MODEL:-gpt-5-mini}}
+      PLOTIZE_AI_DEBUG_TITLES: ${PLOTIZE_AI_DEBUG_TITLES-${DATAREEL_AI_DEBUG_TITLES:-false}}
+      PLOTIZE_PERPLEXITY_API_KEY: ${PLOTIZE_PERPLEXITY_API_KEY-${DATAREEL_PERPLEXITY_API_KEY:-}}
+      PLOTIZE_PERPLEXITY_ENDPOINT: ${PLOTIZE_PERPLEXITY_ENDPOINT-${DATAREEL_PERPLEXITY_ENDPOINT:-https://api.perplexity.ai/v1/agent}}
+      PLOTIZE_PERPLEXITY_PRESET: ${PLOTIZE_PERPLEXITY_PRESET-${DATAREEL_PERPLEXITY_PRESET:-low}}
+      PLOTIZE_PREMIUM_RESEARCH_ENABLED: ${PLOTIZE_PREMIUM_RESEARCH_ENABLED-${DATAREEL_PREMIUM_RESEARCH_ENABLED:-true}}
+      PLOTIZE_RESEARCH_ENDPOINT: ${PLOTIZE_RESEARCH_ENDPOINT-${DATAREEL_RESEARCH_ENDPOINT:-}}
+      PLOTIZE_RESEARCH_API_KEY: ${PLOTIZE_RESEARCH_API_KEY-${DATAREEL_RESEARCH_API_KEY:-}}
+    ports:
+      - "${PLOTIZE_API_PORT-${DATAREEL_API_PORT:-8000}}:8000"
+    volumes:
+      - datareel-storage:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/v1/health', timeout=2).read()"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+  worker:
+    build:
+      context: .
+      dockerfile: apps/renderer/Dockerfile
+    environment:
+      PLOTIZE_RUNTIME_MODE: ${PLOTIZE_RUNTIME_MODE-${DATAREEL_RUNTIME_MODE:-local}}
+      PLOTIZE_API_ENVIRONMENT: ${PLOTIZE_API_ENVIRONMENT-${DATAREEL_API_ENVIRONMENT:-production}}
+      PLOTIZE_API_STORAGE_ROOT: /data
+      PLOTIZE_API_LOG_LEVEL: ${PLOTIZE_API_LOG_LEVEL-${DATAREEL_API_LOG_LEVEL:-INFO}}
+      PLOTIZE_WORKER_POLL_SECONDS: ${PLOTIZE_WORKER_POLL_SECONDS-${DATAREEL_WORKER_POLL_SECONDS:-1}}
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - datareel-storage:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "from pathlib import Path; import sys,time; path=Path('/data/.worker-heartbeat'); sys.exit(0 if path.is_file() and time.time()-path.stat().st_mtime < 15 else 1)"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+  hosted-preview:
+    profiles: [hosted-render]
+    build:
+      context: .
+      dockerfile: apps/renderer/Dockerfile
+    command: ["python", "-m", "datareel.api.hosted_worker", "--lane", "preview"]
+    environment: &hosted-worker-environment
+      PLOTIZE_WORKER_DATABASE_URL: ${PLOTIZE_WORKER_DATABASE_URL:-}
+      PLOTIZE_STORAGE_URL: ${PLOTIZE_STORAGE_URL:-}
+      PLOTIZE_STORAGE_SERVICE_KEY: ${PLOTIZE_STORAGE_SERVICE_KEY:-}
+      PLOTIZE_RENDERER_VERSION: ${PLOTIZE_RENDERER_VERSION:-plotize-render-v2}
+      PLOTIZE_RENDER_TIMEOUT_SECONDS: ${PLOTIZE_RENDER_TIMEOUT_SECONDS:-900}
+      PLOTIZE_RENDER_MAX_OUTPUT_BYTES: ${PLOTIZE_RENDER_MAX_OUTPUT_BYTES:-20971520}
+      PLOTIZE_RENDER_MAX_SCRATCH_BYTES: ${PLOTIZE_RENDER_MAX_SCRATCH_BYTES:-536870912}
+    mem_limit: 2g
+    cpus: 2
+    pids_limit: 256
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp:size=768m,mode=1777]
+
+  hosted-export:
+    profiles: [hosted-render]
+    build:
+      context: .
+      dockerfile: apps/renderer/Dockerfile
+    command: ["python", "-m", "datareel.api.hosted_worker", "--lane", "export"]
+    environment: *hosted-worker-environment
+    mem_limit: 3g
+    cpus: 2
+    pids_limit: 256
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp:size=768m,mode=1777]
+
+  billing:
+    profiles: [hosted-billing]
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    command: ["python", "-m", "datareel.api.billing_worker", "run"]
+    environment:
+      PLOTIZE_RUNTIME_MODE: ${PLOTIZE_RUNTIME_MODE:-local}
+      PLOTIZE_API_ENVIRONMENT: ${PLOTIZE_API_ENVIRONMENT:-production}
+      PLOTIZE_BILLING_ENABLED: ${PLOTIZE_BILLING_ENABLED:-false}
+      PLOTIZE_BILLING_MODE: ${PLOTIZE_BILLING_MODE:-test}
+      PLOTIZE_BILLING_DATABASE_URL: ${PLOTIZE_BILLING_DATABASE_URL:-}
+      PLOTIZE_STRIPE_SECRET_KEY: ${PLOTIZE_STRIPE_SECRET_KEY:-}
+      PLOTIZE_STRIPE_PRO_PRICE_ID: ${PLOTIZE_STRIPE_PRO_PRICE_ID:-}
+      PLOTIZE_STRIPE_PRO_MONTHLY_CENTS: ${PLOTIZE_STRIPE_PRO_MONTHLY_CENTS:-1900}
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        PLOTIZE_PUBLIC_URL: ${PLOTIZE_PUBLIC_URL-${DATAREEL_PUBLIC_URL:-}}
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:-}
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:-}
+    environment:
+      PLOTIZE_API_URL: http://api:8000
+      PLOTIZE_RUNTIME_MODE: ${PLOTIZE_RUNTIME_MODE-${DATAREEL_RUNTIME_MODE:-local}}
+      NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:-}
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:-}
+      PLOTIZE_APP_ORIGINS: ${PLOTIZE_APP_ORIGINS:-http://localhost:3000}
+      PLOTIZE_AUTH_CALLBACK_ORIGINS: ${PLOTIZE_AUTH_CALLBACK_ORIGINS:-http://localhost:3000}
+      PLOTIZE_PROXY_MAX_REQUEST_BYTES: ${PLOTIZE_PROXY_MAX_REQUEST_BYTES:-23068672}
+      PLOTIZE_PROXY_TIMEOUT_SECONDS: ${PLOTIZE_PROXY_TIMEOUT_SECONDS:-300}
+      PLOTIZE_PUBLIC_URL: ${PLOTIZE_PUBLIC_URL-${DATAREEL_PUBLIC_URL:-}}
+      PLOTIZE_INDEX_PUBLIC: ${PLOTIZE_INDEX_PUBLIC:-false}
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${PLOTIZE_WEB_PORT-${DATAREEL_WEB_PORT:-3000}}:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then((response) => process.exit(response.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 15s
+
+volumes:
+  datareel-storage:
+    name: ${PLOTIZE_STORAGE_VOLUME-${DATAREEL_STORAGE_VOLUME:-datareel-storage}}

@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.next-e2e/
+.web-e2e-storage/
+test-results/
+playwright-report/
+out/
+.env.local

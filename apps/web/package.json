@@ -1,0 +1,36 @@
+{
+  "name": "@plotize/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "test:auth:e2e": "playwright test --config playwright.auth.config.ts",
+    "test:postgres:e2e": "playwright test --config playwright.postgres.config.ts",
+    "ui:visual-test": "node ../../tools/ui-qa/scripts/run.mjs",
+    "api:generate": "openapi-typescript openapi.json -o src/lib/api/schema.ts",
+    "api:check": "node scripts/check-api.mjs"
+  },
+  "dependencies": {
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.119.2",
+    "next": "16.5.0",
+    "openapi-fetch": "0.17.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "openapi-typescript": "7.13.0",
+    "typescript": "5.8.3"
+  },
+  "allowScripts": {
+    "sharp@0.35.6": true
+  }
+}

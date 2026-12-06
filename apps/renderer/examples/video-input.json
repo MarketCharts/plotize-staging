@@ -1,0 +1,99 @@
+{
+  "title": "Will it rain in Berlin?",
+  "label": "Yes",
+  "unit": "probability",
+  "points": [
+    {
+      "timestamp": "2026-07-09T12:00:00Z",
+      "value": 0.2
+    },
+    {
+      "timestamp": "2026-07-09T12:10:00Z",
+      "value": 0.45
+    },
+    {
+      "timestamp": "2026-07-09T12:20:00Z",
+      "value": 0.7
+    },
+    {
+      "timestamp": "2026-07-09T12:30:00Z",
+      "value": 0.5
+    },
+    {
+      "timestamp": "2026-07-09T12:40:00Z",
+      "value": 0.3
+    },
+    {
+      "timestamp": "2026-07-09T12:50:00Z",
+      "value": 0.6
+    },
+    {
+      "timestamp": "2026-07-09T13:00:00Z",
+      "value": 0.9
+    }
+  ],
+  "highlight": {
+    "start_timestamp": "2026-07-09T12:40:00Z",
+    "end_timestamp": "2026-07-09T13:00:00Z",
+    "start_value": 0.3,
+    "end_value": 0.9,
+    "change": 0.6,
+    "absolute_change": 0.6
+  },
+  "movements": [
+    {
+      "id": "rise-one",
+      "start_timestamp": "2026-07-09T12:00:00Z",
+      "end_timestamp": "2026-07-09T12:20:00Z",
+      "start_value": 0.2,
+      "end_value": 0.7,
+      "change": 0.5,
+      "absolute_change": 0.5,
+      "relative_change": 2.5,
+      "score": 0.8,
+      "score_components": {},
+      "direction": "increase",
+      "movement_type": "trend",
+      "series_id": null,
+      "duration": "PT20M"
+    },
+    {
+      "id": "fall-one",
+      "start_timestamp": "2026-07-09T12:20:00Z",
+      "end_timestamp": "2026-07-09T12:40:00Z",
+      "start_value": 0.7,
+      "end_value": 0.3,
+      "change": -0.4,
+      "absolute_change": 0.4,
+      "relative_change": -0.5714285714,
+      "score": 0.6,
+      "score_components": {},
+      "direction": "decrease",
+      "movement_type": "trend",
+      "series_id": null,
+      "duration": "PT20M"
+    },
+    {
+      "id": "rise-two",
+      "start_timestamp": "2026-07-09T12:40:00Z",
+      "end_timestamp": "2026-07-09T13:00:00Z",
+      "start_value": 0.3,
+      "end_value": 0.9,
+      "change": 0.6,
+      "absolute_change": 0.6,
+      "relative_change": 2.0,
+      "score": 0.9,
+      "score_components": {},
+      "direction": "increase",
+      "movement_type": "trend",
+      "series_id": null,
+      "duration": "PT20M"
+    }
+  ],
+  "primary_movement_id": "rise-two",
+  "visible_movement_ids": ["rise-one", "fall-one", "rise-two"],
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_seconds": 15
+}

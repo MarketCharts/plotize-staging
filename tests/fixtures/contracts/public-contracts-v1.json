@@ -1,0 +1,66 @@
+{
+  "schema": "datareel.public-contract-catalog",
+  "schema_version": "1.0",
+  "contracts": [
+    {
+      "schema": "datareel.dataset",
+      "schema_version": "1.0",
+      "owner": "datareel.dataset.Dataset",
+      "description": "Immutable imported dataset revision."
+    },
+    {
+      "schema": "datareel.import-review",
+      "schema_version": "1.0",
+      "owner": "datareel.dataset_review.ImportReview",
+      "description": "Explicit quality findings and transformation proposals."
+    },
+    {
+      "schema": "datareel.table-interpretation",
+      "schema_version": "1.0",
+      "owner": "datareel.table_interpretation.TableInterpretation",
+      "description": "Deterministic parsed table profile and proposed interpretation."
+    },
+    {
+      "schema": "datareel.time-series",
+      "schema_version": "1.0",
+      "owner": "datareel.models.TimeSeries",
+      "description": "Verified generic numeric time series."
+    },
+    {
+      "schema": "datareel.chart-spec",
+      "schema_version": "1.0",
+      "owner": "datareel.models.ChartSpec",
+      "description": "Renderer-neutral selected chart definition."
+    },
+    {
+      "schema": "datareel.highlight-spec",
+      "schema_version": "1.0",
+      "owner": "datareel.project.HighlightSpec",
+      "description": "Editable verified presentation highlight."
+    },
+    {
+      "schema": "datareel.research-highlight-spec",
+      "schema_version": "1.0",
+      "owner": "datareel.project.ResearchHighlightSpec",
+      "description": "Independent selected external event with public citations."
+    },
+    {
+      "schema": "datareel.design-profile",
+      "schema_version": "1.0",
+      "owner": "datareel.project.DesignProfile",
+      "description": "Constrained renderer-independent presentation settings."
+    },
+    {
+      "schema": "datareel.project",
+      "schema_version": "1.0",
+      "owner": "datareel.project.ProjectSpec",
+      "description": "Reproducible local project aggregate."
+    },
+    {
+      "schema": "datareel.video-input",
+      "schema_version": "1.0",
+      "owner": "datareel.models.VideoInput / apps/renderer/src/video-input.ts",
+      "description": "Cross-language validated renderer input adapter."
+    }
+  ]
+}

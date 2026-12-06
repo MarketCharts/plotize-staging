@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {"file": "line_long_title.csv", "shape": "single", "chart": "line", "unit": "percent", "title": "Changing expectations for the United States presidential election across the full year"},
+    {"file": "line_crossing.csv", "shape": "wide", "chart": "line", "unit": "percent", "title": "Four outcomes crossing over time"},
+    {"file": "line_negative.csv", "shape": "single", "chart": "line", "unit": "number", "title": "Net change above and below zero"},
+    {"file": "bar_race_wide.csv", "shape": "wide", "chart": "bar", "unit": "number", "title": "Category leaders over time"},
+    {"file": "bar_long_labels.csv", "shape": "static", "chart": "bar", "unit": "percent", "title": "Presidential election expectations"},
+    {"file": "pie_categories.csv", "shape": "static", "chart": "donut", "unit": "number", "title": "Product mix with long category labels"}
+  ],
+  "viewports": [
+    {"name": "desktop", "width": 1440, "height": 900},
+    {"name": "laptop", "width": 1280, "height": 800},
+    {"name": "tablet", "width": 768, "height": 1024},
+    {"name": "mobile", "width": 390, "height": 844}
+  ]
+}

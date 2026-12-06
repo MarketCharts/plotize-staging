@@ -1,0 +1,7 @@
+timestamp,conversion_rate,revenue,note
+2026-07-01T00:00:00Z,52%,1250.50,ok
+2026-07-02T00:00:00Z,0.55,"$1,310.20",
+not-a-date,61%,1295.00,invalid date
+2026-07-04T00:00:00Z,,50000,missing percentage + outlier
+2026-07-04T00:00:00Z,62%,1320.00,duplicate timestamp
+2026-07-06T00:00:00Z,text,1315.00,mixed format

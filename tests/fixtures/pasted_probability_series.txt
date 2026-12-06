@@ -1,0 +1,4 @@
+observed_at;probability;comment
+2026-07-12T12:00:00Z;0.25;opening
+2026-07-12T12:10:00Z;0.60;rise
+2026-07-12T12:20:00Z;0.35;pullback

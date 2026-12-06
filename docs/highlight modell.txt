@@ -1,0 +1,145 @@
+Das zukünftige Modell
+
+Eine Preisreihe könnte mehrere automatisch erkannte Movements enthalten:
+
+Movement 1
+Start: 10:15
+Ende: 10:58
+Dauer: 43 Minuten
+Wert: 32 % → 49 %
+Änderung: +17 Prozentpunkte
+
+Movement 2
+Start: 14:20
+Ende: 17:40
+Dauer: 3 Stunden 20 Minuten
+Wert: 51 % → 38 %
+Änderung: −13 Prozentpunkte
+
+Movement 3
+Start: 5. Juli
+Ende: 11. Juli
+Dauer: 6 Tage
+Wert: 28 % → 61 %
+Änderung: +33 Prozentpunkte
+
+Jedes Movement besitzt also sein eigenes automatisch berechnetes Zeitfenster:
+
+duration = end_timestamp - start_timestamp
+
+Die Dauer ist dann ein Ergebnis der Analyse und kein Input des Nutzers.
+
+Wie findet man die Grenzen?
+
+Vereinfacht:
+
+Daten normalisieren und eventuell Rauschen reduzieren.
+Lokale Hoch- und Tiefpunkte erkennen.
+Aufeinanderfolgende Punkte mit derselben Bewegungsrichtung gruppieren.
+Kleine Gegenbewegungen ignorieren, wenn sie nur Rauschen sind.
+Start- und Endpunkt der echten Bewegung bestimmen.
+Bewegungen nach Bedeutung bewerten.
+Überlappende oder fast identische Movements zusammenführen.
+
+Beispiel:
+
+20 → 23 → 27 → 26 → 31 → 36
+
+Die kleine Bewegung von 27 → 26 sollte wahrscheinlich nicht dazu führen, dass zwei getrennte Highlights entstehen. Das System könnte den gesamten Verlauf als:
+
+20 → 36
+
+erkennen.
+
+Die Schwierigkeit: Was ist eine „echte Bewegung“?
+
+Das hängt nicht nur von der Dauer ab, sondern von:
+
+absoluter Veränderung
+relativer Veränderung
+Geschwindigkeit
+Volatilität des restlichen Charts
+Datendichte
+Dauer
+Stärke kleiner Gegenbewegungen
+Bedeutung im Verhältnis zum gesamten Wertebereich
+
+Eine Bewegung von +3 Prozentpunkten kann bei einem ruhigen Chart sehr bedeutend sein, bei einem extrem volatilen Chart aber belanglos.
+
+Deshalb braucht jedes Movement später einen Score, beispielsweise konzeptionell:
+
+Bedeutung =
+Größe der Bewegung
+× Geschwindigkeit
+× Seltenheit im Datensatz
+× visuelle Klarheit
+
+Nicht zwingend genau als diese Formel, aber nach diesem Prinzip.
+
+Mehrere Highlights im selben Chart
+
+Ja, das sollte unterstützt werden. Der Analyse-Output sollte langfristig nicht mehr nur enthalten:
+
+highlight: Highlight
+
+sondern:
+
+movements: list[Movement]
+
+Zum Beispiel:
+
+class Movement(BaseModel):
+    start_timestamp: datetime
+    end_timestamp: datetime
+    start_value: float
+    end_value: float
+    change: float
+    absolute_change: float
+    duration_seconds: float
+    direction: Literal["rise", "fall"]
+    score: float
+
+Später möglicherweise zusätzlich:
+
+movement_type: Literal[
+    "rise",
+    "fall",
+    "recovery",
+    "reversal",
+    "spike",
+    "long_term_trend",
+]
+
+Der Renderer könnte dann:
+
+mehrere Bereiche im Chart markieren,
+nur das wichtigste Movement im Video stark hervorheben,
+weitere Movements als sekundäre Annotationen zeigen,
+für jedes Movement eine eigene Story erzeugen.
+Nutzererlebnis
+
+Der Nutzer sieht nicht mehr eine Einstellung wie:
+
+Window: 15 minutes
+
+Sondern etwa:
+
+Plotize found 4 stories:
+
+1. Sudden surge
+   +17 pp in 43 minutes
+
+2. Sharp reversal
+   −13 pp in 3h 20m
+
+3. Six-day breakout
+   +33 pp in 6 days
+
+4. Full-period trend
+   +41 pp over 3 weeks
+
+Dann kann er:
+
+ein Movement als Hauptstory auswählen,
+mehrere Movements im Chart markieren,
+ein anderes Movement für ein weiteres Video verwenden.

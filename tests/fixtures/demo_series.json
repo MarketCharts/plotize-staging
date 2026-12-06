@@ -1,0 +1,23 @@
+{
+  "source": "demo",
+  "label": "Demo Market - Yes",
+  "unit": "probability",
+  "points": [
+    {
+      "timestamp": "2026-07-12T12:30:00Z",
+      "value": 0.68
+    },
+    {
+      "timestamp": "2026-07-12T12:00:00Z",
+      "value": 0.42
+    },
+    {
+      "timestamp": "2026-07-12T12:15:00Z",
+      "value": 0.51
+    },
+    {
+      "timestamp": "2026-07-12T12:45:00Z",
+      "value": 0.47
+    }
+  ]
+}

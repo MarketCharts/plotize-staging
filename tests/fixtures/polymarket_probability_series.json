@@ -1,0 +1,10 @@
+{
+  "source": "fixture-polymarket-yes",
+  "label": "Example market - Yes",
+  "unit": "probability",
+  "points": [
+    {"timestamp": "2026-07-09T12:00:00Z", "value": 0.2},
+    {"timestamp": "2026-07-09T12:10:00Z", "value": 0.6},
+    {"timestamp": "2026-07-09T12:20:00Z", "value": 0.3}
+  ]
+}

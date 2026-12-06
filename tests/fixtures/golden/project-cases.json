@@ -1,0 +1,55 @@
+{
+  "schema": "datareel.golden-project-suite",
+  "schema_version": "1.0",
+  "description": "Semantic golden cases. Media checks intentionally validate stable properties rather than encoder-dependent bytes.",
+  "cases": [
+    {
+      "id": "polymarket-line",
+      "source": "polymarket",
+      "chart_type": "line",
+      "expected_chart_type": "line",
+      "temporal": true,
+      "exports": {
+        "png_signature": "89504e470d0a1a0a",
+        "html_tokens": ["<!doctype html>", "datareel-project", "<svg"],
+        "mp4": {"width": 1080, "height": 1920, "fps": "30/1", "duration_seconds": 15}
+      }
+    },
+    {
+      "id": "csv-bar",
+      "source": "csv",
+      "chart_type": "bar",
+      "expected_chart_type": "horizontal_bar",
+      "temporal": true,
+      "exports": {
+        "png_signature": "89504e470d0a1a0a",
+        "html_tokens": ["<!doctype html>", "datareel-project", "<svg"],
+        "mp4": {"width": 1080, "height": 1920, "fps": "30/1", "duration_seconds": 15}
+      }
+    },
+    {
+      "id": "csv-files-pie",
+      "source": "csv-files",
+      "chart_type": "pie",
+      "expected_chart_type": "pie",
+      "temporal": true,
+      "exports": {
+        "png_signature": "89504e470d0a1a0a",
+        "html_tokens": ["<!doctype html>", "datareel-project", "<svg"],
+        "mp4": {"width": 1080, "height": 1920, "fps": "30/1", "duration_seconds": 15}
+      }
+    },
+    {
+      "id": "table-donut",
+      "source": "table",
+      "chart_type": "donut",
+      "expected_chart_type": "donut",
+      "temporal": true,
+      "exports": {
+        "png_signature": "89504e470d0a1a0a",
+        "html_tokens": ["<!doctype html>", "datareel-project", "<svg"],
+        "mp4": {"width": 1080, "height": 1920, "fps": "30/1", "duration_seconds": 15}
+      }
+    }
+  ]
+}

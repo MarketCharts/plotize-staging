@@ -1,0 +1,15 @@
+# Only the three public values below also go to Docker ARGs.
+NEXT_PUBLIC_SUPABASE_URL=https://STAGING_PROJECT.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_REPLACE
+PLOTIZE_PUBLIC_URL=https://plotize-staging-example.up.railway.app
+
+PLOTIZE_RUNTIME_MODE=hosted
+PLOTIZE_API_ENVIRONMENT=staging
+PLOTIZE_API_URL=http://plotize-api.railway.internal:8000
+PLOTIZE_APP_ORIGINS=https://plotize-staging-example.up.railway.app
+PLOTIZE_AUTH_CALLBACK_ORIGINS=https://plotize-staging-example.up.railway.app
+PLOTIZE_STAGING_USER_IDS=
+PLOTIZE_INDEX_PUBLIC=false
+PLOTIZE_PROXY_MAX_REQUEST_BYTES=23068672
+PLOTIZE_PROXY_TIMEOUT_SECONDS=300
+PLOTIZE_STRIPE_WEBHOOK_INGRESS=false

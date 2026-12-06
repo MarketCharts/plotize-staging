@@ -1,0 +1,67 @@
+# Copy to .env beside compose.yaml. Do not commit the resulting .env file.
+# Deprecated DATAREEL_* equivalents still work; PLOTIZE_* takes precedence.
+# Optional public metadata origin; leave unset for local development.
+# PLOTIZE_PUBLIC_URL=http://localhost:3000
+# Enable for the intended public HTTPS origin only after owner review.
+PLOTIZE_INDEX_PUBLIC=false
+PLOTIZE_API_ENVIRONMENT=production
+# This Compose stack is local/single-user, not a public SaaS deployment.
+# Hosted mode requires the Supabase/JWKS settings below; see docs/authentication.md.
+PLOTIZE_RUNTIME_MODE=local
+PLOTIZE_AUTH_ISSUER=
+PLOTIZE_AUTH_AUDIENCE=authenticated
+PLOTIZE_AUTH_JWKS_URL=
+PLOTIZE_AUTH_JWKS_CACHE_SECONDS=300
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
+PLOTIZE_APP_ORIGINS=http://localhost:3000
+PLOTIZE_AUTH_CALLBACK_ORIGINS=http://localhost:3000
+PLOTIZE_API_DOCS_ENABLED=false
+PLOTIZE_API_LOG_LEVEL=INFO
+PLOTIZE_API_PORT=8000
+PLOTIZE_WEB_PORT=3000
+PLOTIZE_STORAGE_VOLUME=datareel-storage
+PLOTIZE_API_MAX_UPLOAD_BYTES=5242880
+PLOTIZE_API_MAX_TOTAL_UPLOAD_BYTES=20971520
+PLOTIZE_API_MAX_UPLOAD_FILES=10
+PLOTIZE_WORKER_POLL_SECONDS=1
+# Hosted render workers use their own narrowly scoped database login.
+PLOTIZE_HOSTED_RENDER_ENABLED=false
+PLOTIZE_RENDERER_VERSION=plotize-render-v2
+PLOTIZE_WORKER_DATABASE_URL=
+PLOTIZE_RENDER_TIMEOUT_SECONDS=900
+PLOTIZE_RENDER_MAX_OUTPUT_BYTES=20971520
+PLOTIZE_RENDER_MAX_SCRATCH_BYTES=536870912
+PLOTIZE_AI_PROVIDER_TIMEOUT_SECONDS=180
+PLOTIZE_BILLING_ENABLED=false
+PLOTIZE_BILLING_MODE=test
+PLOTIZE_BILLING_RETURN_ORIGIN=http://localhost:3000
+PLOTIZE_STRIPE_SECRET_KEY=
+PLOTIZE_STRIPE_WEBHOOK_SECRET=
+PLOTIZE_STRIPE_PRO_PRICE_ID=
+PLOTIZE_STRIPE_PORTAL_CONFIG_ID=
+PLOTIZE_STRIPE_PRO_MONTHLY_CENTS=1900
+PLOTIZE_BILLING_DATABASE_URL=
+
+# Optional: required only for the real HTTP text-generation provider.
+PLOTIZE_TEXT_API_KEY=
+PLOTIZE_TEXT_ENDPOINT=https://generativelanguage.googleapis.com/v1beta/openai/chat/completions
+PLOTIZE_TEXT_MODEL=gemini-3.5-flash-lite
+# Development only: opt in to logging rejected title text (keys are redacted).
+PLOTIZE_AI_DEBUG_TITLES=false
+
+# Optional: Perplexity Agent API, web search + source verification in one run.
+PLOTIZE_PERPLEXITY_API_KEY=
+PLOTIZE_PERPLEXITY_ENDPOINT=https://api.perplexity.ai/v1/agent
+PLOTIZE_PERPLEXITY_PRESET=low
+# Local capability gate. A provider key is still required.
+PLOTIZE_PREMIUM_RESEARCH_ENABLED=true
+
+# Optional legacy custom source-search connector. It is never exposed to the web.
+PLOTIZE_RESEARCH_ENDPOINT=
+PLOTIZE_RESEARCH_API_KEY=
+# Hosted API only; migrations use a separate operator/admin environment.
+PLOTIZE_DATABASE_URL=
+PLOTIZE_DATABASE_POOL_SIZE=5
+PLOTIZE_STORAGE_URL=
+PLOTIZE_STORAGE_SERVICE_KEY=

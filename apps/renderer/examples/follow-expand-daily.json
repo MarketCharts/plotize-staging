@@ -1,0 +1,42 @@
+{
+  "title": "Daily model share",
+  "label": "Share",
+  "unit": "percent",
+  "unit_metadata": {"display_name": "Percent", "suffix": "%"},
+  "points": [
+    {"timestamp": "2026-01-01T00:00:00Z", "value": 20},
+    {"timestamp": "2026-01-11T00:00:00Z", "value": 22},
+    {"timestamp": "2026-01-21T00:00:00Z", "value": 21},
+    {"timestamp": "2026-01-31T00:00:00Z", "value": 25},
+    {"timestamp": "2026-02-10T00:00:00Z", "value": 27},
+    {"timestamp": "2026-02-20T00:00:00Z", "value": 26},
+    {"timestamp": "2026-03-02T00:00:00Z", "value": 31},
+    {"timestamp": "2026-03-12T00:00:00Z", "value": 35},
+    {"timestamp": "2026-03-22T00:00:00Z", "value": 34},
+    {"timestamp": "2026-04-01T00:00:00Z", "value": 39},
+    {"timestamp": "2026-04-11T00:00:00Z", "value": 42},
+    {"timestamp": "2026-04-21T00:00:00Z", "value": 45}
+  ],
+  "highlight": {
+    "start_timestamp": "2026-03-02T00:00:00Z",
+    "end_timestamp": "2026-04-21T00:00:00Z",
+    "start_value": 31,
+    "end_value": 45,
+    "change": 14,
+    "absolute_change": 14
+  },
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_seconds": 15,
+  "design_profile": {
+    "name": "clean",
+    "background": "#f7f4ed",
+    "foreground": "#14213d",
+    "accent": "#075b63",
+    "muted": "#4b5563",
+    "font_family": "Inter",
+    "line_animation_mode": "expanding-domain",
+    "follow_threshold": 0.78
+  }
+}

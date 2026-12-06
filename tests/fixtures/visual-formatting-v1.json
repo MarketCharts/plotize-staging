@@ -1,0 +1,30 @@
+[
+  {
+    "value": 101359.12,
+    "unit": "currency",
+    "unit_metadata": {"currency_code": "USD", "custom_label": null},
+    "decimal_places": 2,
+    "expected": "$101,359.12"
+  },
+  {
+    "value": 0.52,
+    "unit": "probability",
+    "unit_metadata": {"currency_code": null, "custom_label": null},
+    "decimal_places": 1,
+    "expected": "52.0%"
+  },
+  {
+    "value": 52,
+    "unit": "percent",
+    "unit_metadata": {"currency_code": null, "custom_label": null},
+    "decimal_places": 0,
+    "expected": "52%"
+  },
+  {
+    "value": 1542,
+    "unit": "custom",
+    "unit_metadata": {"currency_code": null, "custom_label": "MW"},
+    "decimal_places": 0,
+    "expected": "1,542 MW"
+  }
+]

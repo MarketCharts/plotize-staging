@@ -1,0 +1,10 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #e6f4f1; background: #10191c; font: 15px system-ui, sans-serif; }
+p { padding: 16px; }
+.playback { display: grid; grid-template-columns: 1fr 1fr; padding: 5px 8px; gap: 0 6px; }
+.timeline { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; min-height: 35px; }
+.timeline input { flex: 1; min-width: 0; height: 30px; accent-color: #a4ecce; cursor: pointer; }
+.timeline span { min-width: 4ch; font-size: 12px; font-variant-numeric: tabular-nums; }
+button { font: inherit; background: #243834; color: inherit; border: 1px solid #6c837b; border-radius: 6px; min-height: 44px; padding: 4px 10px; cursor: pointer; }
+button:hover { background: #304941; }
+:is(button,input):focus-visible { outline: 2px solid #a4ecce; outline-offset: 1px; }

@@ -1,0 +1,65 @@
+{
+  "schema": "datareel.video-input",
+  "schema_version": "1.0",
+  "title": "Registrations by region",
+  "label": "Registrations",
+  "unit": "count",
+  "unit_metadata": {},
+  "formatting": {
+    "minimum_fraction_digits": 0,
+    "maximum_fraction_digits": 0,
+    "use_grouping": true
+  },
+  "chart_spec": {
+    "schema": "datareel.chart-spec",
+    "schema_version": "1.0",
+    "chart_type": "horizontal_bar",
+    "data": {
+      "series_id": null,
+      "series_ids": [],
+      "dataset_id": "csv:sample-registrations",
+      "dataset_revision": 1
+    },
+    "x_field": "category",
+    "y_fields": ["registrations"],
+    "category_field": "category",
+    "sort": "descending",
+    "top_n": 3,
+    "bar_data": [
+      {"category": "Online", "value": 210},
+      {"category": "International partners", "value": 175},
+      {"category": "East", "value": 160}
+    ],
+    "title": "Registrations by region",
+    "labels": {"x": "Region", "y": "Registrations", "legend": null},
+    "unit": "count",
+    "unit_metadata": {},
+    "formatting": {
+      "minimum_fraction_digits": 0,
+      "maximum_fraction_digits": 0,
+      "use_grouping": true
+    },
+    "axes": {
+      "show_x_axis": true,
+      "show_y_axis": true,
+      "show_x_grid": false,
+      "show_y_grid": true,
+      "y_min": null,
+      "y_max": null
+    },
+    "timeframe": null,
+    "movement_ids": [],
+    "annotations": [],
+    "presentation_profile": "social"
+  },
+  "series": [],
+  "points": [],
+  "highlight": null,
+  "movements": [],
+  "primary_movement_id": null,
+  "visible_movement_ids": null,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_seconds": 15
+}

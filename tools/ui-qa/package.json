@@ -1,0 +1,10 @@
+{
+  "name": "plotize-ui-qa",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "ui:visual-test": "node scripts/run.mjs",
+    "ui:report": "node ../../apps/web/node_modules/@playwright/test/cli.js show-report ui-qa-results/html"
+  }
+}

@@ -1,0 +1,22 @@
+FROM python:3.13-slim-bookworm@sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /opt/datareel
+
+COPY pyproject.toml README.md requirements-ci.txt ./
+COPY src ./src
+COPY deploy/check_ai_providers.py ./deploy/check_ai_providers.py
+COPY deploy/api-entrypoint.py ./deploy/api-entrypoint.py
+RUN pip install -c requirements-ci.txt hatchling \
+    && pip install --no-build-isolation -c requirements-ci.txt .
+
+RUN useradd --create-home --uid 10001 datareel \
+    && install -d -o datareel -g datareel /data
+USER datareel
+
+EXPOSE 8000
+
+CMD ["python", "deploy/api-entrypoint.py"]

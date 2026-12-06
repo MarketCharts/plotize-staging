@@ -1,0 +1,18 @@
+{
+  "synthetic": true,
+  "ai_context": "AI industry research coverage fixture",
+  "events": [
+    {"day": 2, "title": "Regulator approves transparency law", "category": "law", "kind": "government", "significance": 0.98},
+    {"day": 4, "title": "Court opens competition hearing", "category": "litigation", "kind": "news", "significance": 0.96},
+    {"day": 6, "title": "University publishes safety trial", "category": "science", "kind": "news", "significance": 0.94},
+    {"day": 8, "title": "Coalition signs computing agreement", "category": "agreement", "kind": "official", "significance": 0.92},
+    {"day": 10, "title": "Laboratory launches open model", "category": "launch", "kind": "news", "significance": 0.90},
+    {"day": 12, "title": "Company recalls faulty processors", "category": "recall", "kind": "news", "significance": 0.88},
+    {"day": 14, "title": "Government announces research funding", "category": "funding", "kind": "government", "significance": 0.86},
+    {"day": 16, "title": "Researchers disclose security breach", "category": "security", "kind": "news", "significance": 0.84},
+    {"day": 18, "title": "Board appoints new chief", "category": "leadership", "kind": "official", "significance": 0.82},
+    {"day": 20, "title": "Workers begin nationwide strike", "category": "labor", "kind": "news", "significance": 0.80},
+    {"day": 22, "title": "Agency blocks proposed merger", "category": "merger", "kind": "news", "significance": 0.78},
+    {"day": 24, "title": "Consortium opens shared research center", "category": "infrastructure", "kind": "official", "significance": 0.76}
+  ]
+}

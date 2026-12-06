@@ -1,0 +1,70 @@
+{
+  "schema": "datareel.research-quality-benchmark",
+  "schema_version": "1.1",
+  "cases": [
+    {
+      "id": "bitcoin-2020-2026",
+      "ai_context": "Bitcoin price in USD",
+      "start": "2020-01-05",
+      "end": "2026-08-09",
+      "representative_events": [
+        {"id": "halving-2020", "date": "2020-05-11", "terms": ["bitcoin", "halving"], "category": "protocol", "historical_significance": 0.9},
+        {"id": "tesla-purchase", "date": "2021-02-08", "terms": ["tesla", "bitcoin"], "category": "institutional action", "historical_significance": 0.85},
+        {"id": "china-mining-action", "date": "2021-05-21", "terms": ["china", "mining"], "category": "government action", "historical_significance": 0.85},
+        {"id": "ftx-bankruptcy", "date": "2022-11-11", "terms": ["ftx", "bankruptcy"], "category": "industry failure", "historical_significance": 1.0},
+        {"id": "spot-etf-approval", "date": "2024-01-10", "terms": ["sec", "spot", "etf"], "category": "regulatory approval", "historical_significance": 1.0},
+        {"id": "halving-2024", "date": "2024-04-20", "terms": ["bitcoin", "halving"], "category": "protocol", "historical_significance": 0.9}
+      ],
+      "observation_false_positives": ["bitcoin closes", "yearly high", "price history"]
+    },
+    {
+      "id": "us-cpi-2020-2025",
+      "ai_context": "US consumer price index and inflation",
+      "start": "2020-01-01",
+      "end": "2025-12-31",
+      "representative_events": [
+        {"id": "cares-act", "date": "2020-03-27", "terms": ["cares", "act"], "category": "fiscal policy", "historical_significance": 0.9},
+        {"id": "fed-rate-liftoff", "date": "2022-03-16", "terms": ["federal reserve", "rate"], "category": "monetary policy", "historical_significance": 1.0},
+        {"id": "inflation-reduction-act", "date": "2022-08-16", "terms": ["inflation reduction", "act"], "category": "legislation", "historical_significance": 0.85}
+      ],
+      "observation_false_positives": ["cpi rises to", "inflation chart", "cpi history"]
+    },
+    {
+      "id": "ai-industry-2022-2025",
+      "ai_context": "AI model performance and AI industry",
+      "start": "2022-01-01",
+      "end": "2025-12-31",
+      "representative_events": [
+        {"id": "chatgpt-launch", "date": "2022-11-30", "terms": ["openai", "chatgpt"], "category": "product launch", "historical_significance": 1.0},
+        {"id": "gpt4-launch", "date": "2023-03-14", "terms": ["openai", "gpt-4"], "category": "model launch", "historical_significance": 0.9},
+        {"id": "eu-ai-act", "date": "2024-05-21", "terms": ["eu", "ai act"], "category": "legislation", "historical_significance": 0.9},
+        {"id": "gpt4o-launch", "date": "2024-05-13", "terms": ["openai", "gpt-4o"], "category": "model launch", "historical_significance": 0.8}
+      ],
+      "observation_false_positives": ["benchmark score rises", "leaderboard history"]
+    },
+    {
+      "id": "political-polling-2024",
+      "ai_context": "US presidential election polling",
+      "start": "2024-01-01",
+      "end": "2024-11-05",
+      "representative_events": [
+        {"id": "first-debate", "date": "2024-06-27", "terms": ["presidential", "debate"], "category": "debate", "historical_significance": 0.8},
+        {"id": "biden-withdraws", "date": "2024-07-21", "terms": ["biden", "withdraw"], "category": "candidate withdrawal", "historical_significance": 1.0},
+        {"id": "harris-nomination", "date": "2024-08-05", "terms": ["harris", "nomination"], "category": "nomination", "historical_significance": 0.9}
+      ],
+      "observation_false_positives": ["poll rises", "approval rating history"]
+    },
+    {
+      "id": "sports-probabilities-2023-2024",
+      "ai_context": "Premier League title probabilities",
+      "start": "2023-08-01",
+      "end": "2024-05-31",
+      "representative_events": [
+        {"id": "everton-deduction", "date": "2023-11-17", "terms": ["everton", "points deduction"], "category": "disciplinary action", "historical_significance": 0.75},
+        {"id": "klopp-departure", "date": "2024-01-26", "terms": ["klopp", "leave"], "category": "manager announcement", "historical_significance": 0.8},
+        {"id": "city-title", "date": "2024-05-19", "terms": ["manchester city", "title"], "category": "match result", "historical_significance": 0.9}
+      ],
+      "observation_false_positives": ["title probability rises", "league table history"]
+    }
+  ]
+}

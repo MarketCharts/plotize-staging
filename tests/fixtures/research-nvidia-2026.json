@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "ai_context": "NVIDIA stock price",
+  "start": "2026-10-21",
+  "end": "2026-11-18",
+  "reviewed_on": "2026-11-18",
+  "notes": "Source-backed regression anchors, not an exhaustive event inventory or a recording of a provider response. Scores are test editorial assessments. Effective resignation and public announcement are different dates.",
+  "events": [
+    {
+      "id": "ceo-transition-announcement",
+      "date": "2026-11-12",
+      "title": "NVIDIA announces Jensen Huang resignation and interim CEO appointment",
+      "category": "leadership transition",
+      "significance": 1.0,
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-ceo-transition",
+      "kind": "official",
+      "event_evidence": "Jensen Huang Resigns",
+      "date_evidence": "November 12, 2026",
+      "effective_date": "2026-11-11",
+      "effective_date_source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000082/nvda-20261111.htm",
+      "effective_date_evidence": "On November 11, 2026, the Board of Directors",
+      "independent_confirmation": "https://www.reuters.com/business/retail-consumer/nvidia-ceo-jensen-huang-step-down-big-blow-ai-boom-2026-11-12/"
+    },
+    {
+      "id": "quarterly-results",
+      "date": "2026-11-17",
+      "title": "NVIDIA reports third quarter fiscal 2027 financial results",
+      "category": "financial report",
+      "significance": 0.9,
+      "source": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027",
+      "kind": "official",
+      "event_evidence": "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027",
+      "date_evidence": "November 17, 2026"
+    },
+    {
+      "id": "oversight-committee",
+      "date": "2026-11-17",
+      "title": "NVIDIA board establishes national security and export control oversight committee",
+      "category": "governance",
+      "significance": 0.7,
+      "source": "https://nvidianews.nvidia.com/news/nvidia-board-of-directors-establishes-national-security-and-export-control-oversight-committee",
+      "kind": "official",
+      "event_evidence": "NVIDIA Board of Directors Establishes National Security and Export Control Oversight Committee",
+      "date_evidence": "November 17, 2026"
+    },
+    {
+      "id": "supply-commitments",
+      "date": "2026-11-17",
+      "title": "NVIDIA expands supply chain partner commitments for AI infrastructure",
+      "category": "supply agreement",
+      "significance": 0.55,
+      "source": "https://nvidianews.nvidia.com/news/nvidia-expands-commitments-with-supply-chain-partners-to-support-ai-infrastructure-buildout",
+      "kind": "official",
+      "event_evidence": "NVIDIA Expands Commitments With Supply Chain Partners to Support AI Infrastructure Buildout",
+      "date_evidence": "November 17, 2026"
+    }
+  ]
+}

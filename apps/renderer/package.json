@@ -1,0 +1,35 @@
+{
+  "name": "@plotize/renderer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "build:public-demo": "node scripts/build-public-demo.mjs",
+    "test": "tsx --test src/**/*.test.ts",
+    "benchmark:temporal": "tsx src/temporal-performance.bench.ts",
+    "render": "tsx src/render.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.548",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "remotion": "4.0.548",
+    "zod": "^4.6.6"
+  },
+  "overrides": {
+    "@remotion/renderer": {
+      "ws": "8.23.1"
+    }
+  },
+  "devDependencies": {
+    "@remotion/player": "4.0.548",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "esbuild": "0.28.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.8.3"
+  }
+}

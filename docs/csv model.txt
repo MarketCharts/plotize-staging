@@ -1,0 +1,22 @@
+Current CSV requirements
+For datareel analyze-csv, use a UTF-8, comma-separated CSV with:
+A non-empty header row with unique column names.
+Every row having the same number of cells as the header.
+One selected time column containing timezone-aware ISO-8601 values, for example:
+2026-07-12T12:00:00Z
+One selected numeric value column containing probabilities from 0 to 1, for example:
+0.52
+At least two distinct timestamps, with a pair inside --window-minutes (default: 15).
+Example:
+timestamp,probability
+2026-07-01T00:00:00Z,0.32
+2026-07-01T01:00:00Z,0.41
+Current limitations: 52%, $42, dates without a timezone, mixed text/numbers, semicolon-delimited files, and uneven CSV row widths cannot be analyzed by analyze-csv. Pasted tables separately accept tab, comma, or semicolon separators, but have no analysis CLI path yet.
+Planned expansion
+Explicit support for percentages, currencies, counts, durations, and custom units.
+Visible handling and approval of missing, mixed, invalid, duplicate, and outlier data.
+More flexible CSV/table import and a pasted-table analysis command.
+Chart specifications and compatibility validation.
+Additional chart types: bars, pie/donut, scatter, and slope charts.
+Chart recommendation, multiple highlight candidates, and user-confirmed transformations.
+The current probability restriction exists because the existing MP4 renderer only understands 0..1 probability lines.
