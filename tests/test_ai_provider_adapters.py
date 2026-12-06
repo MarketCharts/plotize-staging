@@ -228,8 +228,11 @@ def test_agent_environment_and_compose_contract(monkeypatch):
     assert provider.preset == "low"
     monkeypatch.setenv("DATAREEL_PERPLEXITY_PRESET", "medium")
     assert PerplexityAgentProvider.from_environment().preset == "medium"
-    for name in ["compose.yaml", "deploy/.env.example"]:
-        text = Path(name).read_text(encoding="utf-8")
+    template = Path("deploy/settings.variables.example")
+    if not template.is_file():
+        template = Path("deploy/.env.example")
+    for path in (Path("compose.yaml"), template):
+        text = path.read_text(encoding="utf-8")
         assert "PLOTIZE_PERPLEXITY_PRESET" in text
         assert "PLOTIZE_PERPLEXITY_API_KEY" in text
         assert "sonar-deep-research" not in text

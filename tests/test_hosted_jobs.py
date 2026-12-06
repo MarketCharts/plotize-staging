@@ -50,6 +50,7 @@ def test_worker_explains_unqualified_pooler_dsn_without_secrets(monkeypatch):
 
 def test_worker_logs_category_without_releasing_child_output(monkeypatch, capsys):
     calls = []
+    cleaned = []
 
     class Queue:
         def call(self, *args):
@@ -70,6 +71,7 @@ def test_worker_logs_category_without_releasing_child_output(monkeypatch, capsys
         return FailedChild()
 
     monkeypatch.setattr("datareel.api.hosted_worker.subprocess.Popen", popen)
+    monkeypatch.setattr("datareel.api.hosted_worker.stop_process", cleaned.append)
     spec = _project().model_dump(mode="json", by_alias=True)
     options = {**spec["export_settings"], "watermark": False}
     options.pop("renderer_path")
@@ -82,6 +84,7 @@ def test_worker_logs_category_without_releasing_child_output(monkeypatch, capsys
     assert "child_exit=31" in logs
     assert "input_issues=visual_spec.time_axis:custom" in logs
     assert "private source text" not in logs
+    assert len(cleaned) == 1 and isinstance(cleaned[0], FailedChild)
     assert calls[-1][0] == "finish_render"
     assert calls[-1][-2] is False
 
