@@ -6,9 +6,10 @@ import test from 'node:test';
 import {getRenderConcurrency, isolatedRenderArgs, readVideoInput, resolveRenderPaths} from './render-workflow';
 
 test('resolves input and output paths from the render command arguments', () => {
-  assert.deepEqual(resolveRenderPaths(['examples/video-input.json', 'out/video.mp4'], 'C:\\renderer'), {
-    inputPath: 'C:\\renderer\\examples\\video-input.json',
-    outputPath: 'C:\\renderer\\out\\video.mp4',
+  const cwd = path.join(tmpdir(), 'plotize-renderer');
+  assert.deepEqual(resolveRenderPaths(['examples/video-input.json', 'out/video.mp4'], cwd), {
+    inputPath: path.join(cwd, 'examples', 'video-input.json'),
+    outputPath: path.join(cwd, 'out', 'video.mp4'),
   });
 });
 
