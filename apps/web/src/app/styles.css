@@ -965,6 +965,8 @@ td { font-size: 13px; }
 }
 @media (max-width: 640px) {
   .site-nav { gap: 12px; min-height: 60px; padding-inline: 16px; }
+  .site-header:not(.marketing-header) .site-nav { flex-wrap: wrap; row-gap: 4px; padding-block: 8px; }
+  .site-nav .site-links { flex-wrap: wrap; min-width: 0; max-width: 100%; }
   .brand { font-size: 15px; gap: 8px; }
   .brand-mark { height: 26px; width: 26px; }
   .site-links { gap: 4px; }

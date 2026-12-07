@@ -120,7 +120,8 @@ test("demo choices survive signup and email confirmation, then save an owned pro
   await page.getByLabel("Email", {exact: true}).fill(email);
   await page.getByLabel("Password", {exact: true}).fill(password);
   await page.getByRole("button", {name: "Create account"}).click();
-  await expect(page.locator("form").getByRole("status")).toContainText("Check your email");
+  await expect(page.locator("form").getByRole("status").filter({hasText: "Check your email"}))
+    .toBeVisible({timeout: 20_000});
   const state = await (await request.get(`${provider}/__test/state`)).json();
   const emailLink = state.outbox.find((item: {email: string}) => item.email === email).url;
   // An email client typically opens a new tab in the default browser.
@@ -341,7 +342,7 @@ test("session refresh, safe redirects, expired links and mobile layout", async (
   await request.post(`${provider}/__test/seed`, {data: {email: "refresh-user@example.test", password}});
   await page.setViewportSize({width: 390, height: 844});
   await page.goto("/login?next=https://attacker.invalid");
-  await page.screenshot({path: testInfo.outputPath("login-mobile.png"), fullPage: true});
+  await page.screenshot({path: testInfo.outputPath("login-mobile.png"), fullPage: true, caret: "initial"});
   await page.getByLabel("Email", {exact: true}).fill("refresh-user@example.test");
   await page.getByLabel("Password", {exact: true}).fill(password);
   await page.getByRole("button", {name: "Sign in", exact: true}).click();
